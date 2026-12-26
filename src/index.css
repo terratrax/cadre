@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@custom-variant short (@media (max-height: 520px));
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #0A0A0A;
+  --color-surface: #141414;
+  --color-surface-raised: #1C1C1B;
+  --color-hairline: #262624;
+  --color-ivory: #F5F3EF;
+  --color-stone-muted: #9E9A93;
+  --color-vermilion: #E03E2D;
+  --color-jade: #10B981;
+  --color-amber-cue: #F59E0B;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #0A0A0A;
+    color: #F5F3EF;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+    overscroll-behavior: none;
+  }
+
+  html.cadre-native-preview,
+  html.cadre-native-preview body,
+  html.cadre-native-preview #root {
+    background-color: transparent !important;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #F5F3EF;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@utility pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

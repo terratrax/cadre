@@ -1,0 +1,76 @@
+{
+  "projectName": "Cadre",
+  "warnLoc": 800,
+  "hotspotLoc": 1200,
+  "codeGlobs": [
+    "src/**/*.{ts,tsx}"
+  ],
+  "excludeGlobs": [
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/android/**",
+    "**/ios/**",
+    "**/*.test.{ts,tsx}"
+  ],
+  "ratchetAllowlist": {
+    "src/hooks/useVisionDirector.ts": {
+      "maxLoc": 3920,
+      "reason": "Legacy core vision/coaching hook; split into focused hooks when heavily modifying."
+    },
+    "src/utils/poseEngine.ts": {
+      "maxLoc": 2920,
+      "reason": "Deterministic pose/expression scoring engine; extract modules on major updates."
+    },
+    "src/data/samplePacks.ts": {
+      "maxLoc": 2790,
+      "reason": "Built-in SFW pose pack dataset; expand only within cache cap."
+    },
+    "src/App.tsx": {
+      "maxLoc": 2710,
+      "reason": "Root shell orchestrator; extract Home Hub and modal hosts cleanly in Phase 5."
+    },
+    "src/utils/stepDirector.ts": {
+      "maxLoc": 2150,
+      "reason": "Progressive coaching state machine; decompose step evaluators incrementally."
+    },
+    "src/utils/audioCoach.ts": {
+      "maxLoc": 1600,
+      "reason": "Offline-safe studio audio + speechSynthesis engine; split queue/loader when touched."
+    }
+  },
+  "vendorBoundaryRules": [],
+  "dockerfiles": [
+    "Dockerfile"
+  ],
+  "docGlobs": [
+    "AGENTS.md",
+    "README.md",
+    "docs/*.md",
+    "docs/ux-loop/INBOX.md",
+    "docs/ux-loop/STATE.md"
+  ],
+  "docExcludeGlobs": [
+    "docs/ux-loop/cycles/**",
+    "docs/ux-loop/runs/**",
+    "docs/arch-loop/runs/**"
+  ],
+  "docBudgets": {
+    "AGENTS.md": 120,
+    "README.md": 120
+  },
+  "indexRegistrationChecks": [],
+  "coldStartTasks": [
+    {
+      "id": "cs-add-pose-pack",
+      "prompt": "Find the exact files needed to add a new built-in SFW Pose Pack with sample portrait imagery while keeping all precache and voice-coverage tests passing."
+    },
+    {
+      "id": "cs-native-camera-method",
+      "prompt": "Find the exact TypeScript, Android (Kotlin), and iOS (Swift) files needed to add a new method to the CadreCamera native plugin without breaking Studio-Only RAM privacy."
+    },
+    {
+      "id": "cs-protocol-v2-endpoint",
+      "prompt": "Find the exact files needed to add a new Studio Protocol v2 endpoint and surface its status in the Studios tab."
+    }
+  ]
+}

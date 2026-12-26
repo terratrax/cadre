@@ -1,0 +1,13 @@
+# Cadre — Post-v1 Shipping & Distribution Roadmap
+
+> Last updated: 2026-12-26 (`main` @ `6804b71` — v1.0 feature-complete; 392/392 tests passing, `arch-gate` PASS, live on `hyperion` at `https://cadre.clarovi.io`).
+> Companion UX/product feedback lives in [INBOX.md](ux-loop/INBOX.md).
+
+| # | Status | INB | Workstream | Acceptance Criteria |
+|---|---|---|---|---|
+| 1 | `done` | `INB-006` | **Real BC2 ↔ Cadre Backend Integration & Automated Dual-Loop UAT** | Completed (`run-05a` → `run-05b`, commit `5389f85`): live BC2 `:3020` signup → `/looks` + Planner → 21+ attestation → real 24h QR/link → Android Chrome Cadre (paste & `/pair#` deep link) → Studio-Only RAM capture/send/purge → submit → BC2 `curating` + old token `401` + encrypted `0600` AES-256-GCM replicas. Fixed 5 Cadre bugs (`bdd394e`..`5389f85`): `0` CORS errors, `0` inert errors, direct viewfinder landing, calm Home Hub submit receipt, cue/header lockstep. |
+| 2 | `done` | `INB-007` | **Hyperion k3s Web PWA Deploy (`cadre.clarovi.io`)** | Live on `hyperion` (`namespace: cadre`, `ghcr.io/terratrax/cadre:ad70e53` pinned in `6804b71`, `2/2` pods Running, `traefik-public`, `cadre-public-tls` `Ready=True`). Cloudflare-proxied `https://cadre.clarovi.io` verified `200 OK` across `/healthz`, `/`, `/app`, `/studios`, `/privacy`, `/support`, `/pair`, `/connect`, `/sw.js`, `/mediapipe/wasm/vision_wasm_internal.wasm` (`14,754,812` B), and `/marketing/home-hub.webp` (`20,998` B). |
+| 3 | `done` | `INB-008` | **Native OS `cadre://` & Universal Link Deep-Link Handoff** | Inline `CadreDeepLink` Capacitor plugin (Android Kotlin + iOS Swift), `cadre://` / `bc2://` schemes, `autoVerify` App Links + `App.entitlements` Universal Links for `cadre.clarovi.io/{connect,pair}`, `/.well-known/{assetlinks.json,apple-app-site-association}` + nginx rules, and `useNativeDeepLink` hook. Verified live on Android emulator cold-launch `cadre://connect#...` pairing into `mock-studio-v2` and deployed `/.well-known/*` live at `https://cadre.clarovi.io`. |
+| 4 | `todo` | `INB-009` | **iOS Native Xcode Build & Physical iPhone Smoke Test** | Build `ios/` AVFoundation plugin on macOS/Xcode, verify native preview bounds, RAM-only one-time token purge, safe-area layout, and TestFlight install. |
+| 5 | `todo` | `INB-010` | **Play Store & App Store Release Packaging** | Signed release Android `.aab` (Keystore + Play Console), iOS App Store build, neutral Privacy Policy URL, "Data Not Collected" / Play Data Safety declarations, and store screenshots. |
+| 6 | `todo` | `INB-011` | **First 5–10 Real Users (Tier 1 Feedback)** | Recruit 5–10 real portrait subjects, capture verbatim friction/quotes as Tier 1 rows in [INBOX.md](ux-loop/INBOX.md), and scope `v1.1` solely from real-world signal. |

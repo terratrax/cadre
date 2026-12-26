@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Cadre",
+  "repoDir": "/home/terratrax/code/terratrax/cadre",
+  "status": "pass",
+  "counts": {
+    "codeFilesScanned": 43,
+    "docFilesScanned": 8,
+    "sqlFilesScanned": 0,
+    "dockerfilesScanned": 0,
+    "hotspotsUnallowlisted": 0,
+    "hotspotsAllowlisted": 6,
+    "cycles": 0,
+    "hardFails": 0,
+    "warnings": 8
+  },
+  "docBudgets": {
+    "AGENTS.md": {
+      "lines": 38,
+      "maxLines": 120,
+      "ok": true
+    },
+    "README.md": {
+      "lines": 33,
+      "maxLines": 120,
+      "ok": true
+    }
+  },
+  "hotspots": [
+    {
+      "file": "src/hooks/useVisionDirector.ts",
+      "lines": 3862,
+      "allowlisted": true,
+      "maxLoc": 3920
+    },
+    {
+      "file": "src/utils/poseEngine.ts",
+      "lines": 2874,
+      "allowlisted": true,
+      "maxLoc": 2920
+    },
+    {
+      "file": "src/data/samplePacks.ts",
+      "lines": 2734,
+      "allowlisted": true,
+      "maxLoc": 2790
+    },
+    {
+      "file": "src/App.tsx",
+      "lines": 2652,
+      "allowlisted": true,
+      "maxLoc": 2710
+    },
+    {
+      "file": "src/utils/stepDirector.ts",
+      "lines": 2093,
+      "allowlisted": true,
+      "maxLoc": 2150
+    },
+    {
+      "file": "src/utils/audioCoach.ts",
+      "lines": 1543,
+      "allowlisted": true,
+      "maxLoc": 1600
+    }
+  ],
+  "hardFails": [],
+  "warnings": [
+    {
+      "check": "warn-loc",
+      "file": "src/components/ContactSheetModal.tsx",
+      "lines": 1054,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (1054 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/components/DiagnosticsModal.tsx",
+      "lines": 829,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (829 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/components/DirectorRail.tsx",
+      "lines": 830,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (830 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/components/SetupSheet.tsx",
+      "lines": 982,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (982 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/utils/capturePipeline.ts",
+      "lines": 1083,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (1083 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/utils/diagnosticsEngine.ts",
+      "lines": 1193,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (1193 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/utils/frameStore.ts",
+      "lines": 1088,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (1088 LOC)"
+    },
+    {
+      "check": "warn-loc",
+      "file": "src/utils/poseSignalFilter.ts",
+      "lines": 841,
+      "threshold": 800,
+      "message": "File exceeds 800 LOC warning threshold (841 LOC)"
+    }
+  ]
+}

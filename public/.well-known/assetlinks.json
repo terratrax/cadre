@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.cadrestudio.camera",
+      "sha256_cert_fingerprints": [
+        "C4:07:4F:44:05:EF:6A:A3:C9:49:5F:8F:19:6D:D0:A0:92:BE:6C:16:C9:E5:50:EA:4E:B6:FC:28:97:26:FC:D9"
+      ]
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["REPLACE_APPLE_TEAM_ID.com.cadrestudio.camera"],
+        "components": [
+          { "/": "/connect", "comment": "Cadre Studio Protocol v2 invite links" },
+          { "/": "/connect/*", "comment": "Cadre Studio Protocol v2 invite links" },
+          { "/": "/pair", "comment": "Cadre single-shoot invite links" },
+          { "/": "/pair/*", "comment": "Cadre single-shoot invite links" }
+        ]
+      }
+    ]
+  }
+}

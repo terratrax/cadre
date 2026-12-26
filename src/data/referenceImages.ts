@@ -1,0 +1,18 @@
+export const REFERENCE_IMAGES = {
+  windowEditorial: '/samples/pose_window_editorial_1797079397767.jpg',
+  overShoulder: '/samples/pose_over_shoulder_1797079398646.jpg',
+  studioHeadshot: '/samples/pose_studio_headshot_1797079400027.jpg',
+  cafeCandid: '/samples/pose_cafe_candid_1797079399873.jpg',
+  sereneWindowLean: '/samples/pose_serene_window_lean.jpg',
+  confidentSmize: '/samples/pose_confident_smize.jpg',
+  execClassicFront: '/samples/pose_exec_classic_front.jpg',
+  modelFrontDigital: '/samples/pose_model_front_digital.jpg',
+  modelProfile34: '/samples/pose_model_profile_34.jpg',
+  lifestyleSeated: '/samples/pose_lifestyle_casual_seated.jpg',
+  freeShootStudio: '/samples/pose_freeshoot_studio.jpg',
+  maleExecFront: '/samples/pose_male_exec_front.jpg',
+  maleExecThreeQuarter: '/samples/pose_male_exec_threequarter.jpg',
+  maleEditorialWindow: '/samples/pose_male_editorial_window.jpg',
+  maleModelFrontDigital: '/samples/pose_male_model_front_digital.jpg',
+  maleLifestyleSeated: '/samples/pose_male_lifestyle_seated.jpg',
+} as const;

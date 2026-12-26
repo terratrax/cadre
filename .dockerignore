@@ -1,0 +1,13 @@
+.git
+node_modules
+dist
+dev-dist
+android
+ios
+.agents
+docs
+playwright-report
+test-results
+*.apk
+.env
+.env.*

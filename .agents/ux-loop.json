@@ -1,0 +1,232 @@
+{
+  "projectName": "Cadre",
+  "docsRoot": "docs/ux-loop",
+  "baseUrl": "http://localhost:5173",
+  "playwrightModulePath": "node_modules/@playwright/test",
+  "target": {
+    "kind": "android-chrome",
+    "android": {
+      "avd": "cadre_pixel_api35",
+      "port": 5554,
+      "headless": true,
+      "gpu": "host",
+      "adbReversePorts": [5173, 4199, 3020],
+      "grantCamera": true,
+      "resetOriginOnStart": true,
+      "autoBoot": true
+    },
+    "camera": {
+      "mode": "canvas-stream",
+      "width": 540,
+      "height": 720,
+      "fps": 20,
+      "initialRearSource": ".agents/actor-cache/nano-banana/01-standing-neutral.png",
+      "initialFrontSource": "public/samples/pose_studio_headshot_1797079400027.jpg",
+      "actor": {
+        "actorMode": "antigravity-image-generator",
+        "actorPackDir": ".agents/actor-cache/nano-banana",
+        "primary": "gemini",
+        "fallback": "venice",
+        "aspect": "3:4",
+        "maxUsdPerRun": 5.0,
+        "cacheDir": ".agents/actor-cache",
+        "envFile": "/home/terratrax/code/terratrax/model-factory/.env"
+      }
+    },
+    "telemetry": {
+      "captureSpokenCues": true,
+      "customEventNames": ["cadre:spoken-cue"]
+    }
+  },
+  "models": [
+    "gemini-neon",
+    "helios/claude-opus-5-5",
+    "helios/claude-sonnet-5-5",
+    "helios/deepseek-v4-pro-0813"
+  ],
+  "excludedModels": ["helios/openai-gpt-63-astra"],
+  "controlCenter": {
+    "enabled": true,
+    "port": 8477,
+    "pollIntervalSeconds": 120,
+    "pollCron": "*/2 * * * *",
+    "pollMaxIterations": 15
+  },
+  "hardNonGoals": [
+    "No cloud vision inference — PoseLandmarker and FaceLandmarker stay 100% on-device",
+    "No runtime third-party CDN requests inside active shooting sessions"
+  ],
+  "v2": {
+    "modelRoles": {
+      "orchestrator": { "provider": "antigravity", "model": "inherit" },
+      "userPanel": [
+        { "provider": "antigravity", "model": "Gemini Neon (Medium)" },
+        { "provider": "helios", "model": "helios/claude-sonnet-5-5" },
+        { "provider": "helios", "model": "helios/deepseek-v4-pro-0813" }
+      ],
+      "productTriage": { "provider": "antigravity", "model": "Gemini Neon (High)" },
+      "uxDesigner": { "provider": "helios", "model": "helios/claude-opus-5-5" },
+      "uxEngineer": { "provider": "antigravity", "model": "Gemini Helium (High)" },
+      "craftPolish": [
+        { "provider": "antigravity", "model": "Gemini Neon (Medium)" },
+        { "provider": "helios", "model": "helios/claude-sonnet-5-5" }
+      ]
+    },
+    "stopRules": {
+      "maxIterations": 3,
+      "maxWrongTurnsPerScenario": 1,
+      "maxIgnoredWidgetsPerScreen": 2,
+      "minIgnoredReductionPct": 50,
+      "minKeepWeek3Rate": 0.8,
+      "plateauMinImprovementPct": 20,
+      "maxRunMinutes": 45
+    },
+    "worktree": {
+      "enabled": true,
+      "baseDir": ".agents/worktrees",
+      "portOffset": 10
+    },
+    "screens": [
+      {
+        "id": "home-hub",
+        "label": "Home Hub",
+        "routes": ["/"],
+        "files": ["src/components/HomeHub.tsx", "src/App.tsx"]
+      },
+      {
+        "id": "setup-sheet",
+        "label": "Setup Sheet",
+        "routes": ["/"],
+        "files": ["src/components/SetupSheet.tsx"]
+      },
+      {
+        "id": "viewfinder",
+        "label": "Live Viewfinder & Coaching",
+        "routes": ["/"],
+        "files": ["src/App.tsx", "src/hooks/useVisionDirector.ts", "src/utils/stepDirector.ts"]
+      },
+      {
+        "id": "director-rail",
+        "label": "Director Rail",
+        "routes": ["/"],
+        "files": ["src/components/DirectorRail.tsx"]
+      },
+      {
+        "id": "contact-sheet",
+        "label": "Contact Sheet",
+        "routes": ["/"],
+        "files": ["src/components/ContactSheetModal.tsx"]
+      },
+      {
+        "id": "pose-like-this",
+        "label": "Pose Like This",
+        "routes": ["/"],
+        "files": ["src/components/PoseLikeThisModal.tsx", "src/utils/poseCloneEngine.ts", "src/utils/customPosesStore.ts"]
+      },
+      {
+        "id": "qr-scanner",
+        "label": "QR Scanner",
+        "routes": ["/"],
+        "files": ["src/components/QRScannerModal.tsx"]
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "male-linkedin-headshot",
+        "persona": "MaleLinkedInHeadshotUser",
+        "initialRoute": "/",
+        "moment": "Updating your LinkedIn profile at home before a big interview — launching Cadre cold for the first time",
+        "timeBudget": "3 minutes",
+        "patience": "Practical busy professional — wants the camera off until ready, men's headshot poses easy to find, and a clean way back home",
+        "background": "Man in his early 30s taking his own executive headshot; never used a guided portrait app before",
+        "shadowTools": ["Native camera timer", "Selfie arm's length"],
+        "abandonTrigger": "Camera pops on uninvited before picking a pack, pose packs only show women, or returning home leaves the camera running",
+        "goal": "Launch Cadre and verify the calm Home Hub opens with camera off. Tap Browse Pose Packs, use the Men filter pill to pick Men's Executive & LinkedIn, verify the viewfinder loads Classic Executive Front, take a manual shot, inspect it in the Contact Sheet, then tap the 1-tap Home button to return cleanly to the Home Hub with camera off."
+      },
+      {
+        "id": "female-model-pose-cloner",
+        "persona": "FemaleModelPoseCloner",
+        "initialRoute": "/",
+        "moment": "Preparing an agency comp card update at home and cloning an inspiration pose privately",
+        "timeBudget": "3 minutes",
+        "patience": "Detail-oriented model — expects instant proof photos stay on-device and balanced Women/Men filtering without extra onboarding",
+        "background": "Female model who collects reference photos and refuses to upload unpublished shots to cloud apps",
+        "shadowTools": ["Mirror", "Side-by-side screenshots"],
+        "abandonTrigger": "Pose Like This hides its on-device privacy proof, sample portraits lack filtering, or saving a pose fails to open the viewfinder",
+        "goal": "Start on the Home Hub and tap Pose Like This. Verify the on-device privacy assurance is visible, filter sample portraits with Women, pick one to analyze on-device, confirm the skeleton overlay and mood appear, tap Save to My Poses & Shoot, verify the custom pose loads in the viewfinder, then tap Home to return to the Home Hub."
+      },
+      {
+        "id": "solo-freeshoot-creator",
+        "persona": "SoloFreeShootCreator",
+        "initialRoute": "/",
+        "moment": "Quick solo self-timer portrait by a window without guided pose coaching overlays",
+        "timeBudget": "2 minutes",
+        "patience": "Impatient creator — wants 1 tap from Home into a clean uncluttered self-timer camera",
+        "background": "Creator who already knows how to frame themselves and just wants a clean 5-second pro self-timer with zero distracting overlays",
+        "shadowTools": ["Native camera 3s/10s timer", "Smartwatch shutter"],
+        "abandonTrigger": "Too many taps to reach Free-Shoot, guided skeleton overlays clutter the frame, or timer fails to capture to Your Photos",
+        "goal": "From the Home Hub tap Free-Shoot Self-Timer. Verify no target pose PiP or pose skeleton distracts the frame, select the 5s timer, trigger capture, wait for the photo to save, inspect it in the Contact Sheet, and tap Home to verify Your Photos shortcut shows up on the Home Hub."
+      },
+      {
+        "id": "studio-retoucher-client",
+        "persona": "StudioRetoucherClient",
+        "initialRoute": "/",
+        "moment": "Invited by Northlight Atelier via a Protocol v2 link supporting both guided shoots and retouching",
+        "timeBudget": "4 minutes",
+        "patience": "Privacy-conscious studio client — checks RAM-only disclosures, expects clean Send & Purge receipts, and Resume active studio shoot on Home",
+        "background": "Working remotely with Northlight Atelier; wants strict RAM-only privacy during studio shoots and simple retouching handoff for personal shots",
+        "shadowTools": ["Email attachments", "WeTransfer"],
+        "abandonTrigger": "Studio-Only privacy disclosure is unclear, sent images linger on device, Resume Studio Shoot is missing on Home, or retouch submission gets stuck",
+        "goal": "From Home Hub tap Connect a Studio, paste: cadre://connect#endpoint=http%3A%2F%2F127.0.0.1%3A4199&token=cadre_uat_token_2026&studio=Northlight%20Atelier&capabilities=guided_shoot,retouching&accent=%23D4AF7A&tint=warm-noir&v=2 — verify Studios tab shows Northlight Atelier theme and shoots (Ready/Complete), load Spring Portrait Session, return Home to confirm Resume Studio Shoot card appears, resume and capture a photo in Studio-Only mode, send & purge it in the Contact Sheet, then disconnect and capture a standalone photo to test Send to Retoucher."
+      }
+    ],
+    "holdoutScenarios": [
+      {
+        "id": "holdout-backlit-tilt-recovery",
+        "persona": "BacklitTiltRecoveryUser",
+        "initialRoute": "/",
+        "moment": "Late afternoon bright window behind you with phone tilted slightly on a shelf",
+        "timeBudget": "3 minutes",
+        "patience": "Practical — expects one clear calm recovery cue at a time without overlapping warnings",
+        "goal": "Open a guided shoot from Home Hub, recover cleanly from backlit exposure and an off-level tilt (-18° back to 0° with zero stale repeat), hold steady past a brief mid-countdown flinch to capture a clean frame, and return cleanly to Home Hub."
+      },
+      {
+        "id": "holdout-offline-front-cam",
+        "persona": "OfflineFrontCamUser",
+        "initialRoute": "/",
+        "moment": "Spotty bedroom Wi-Fi while switching to the front camera for Men's Executive & LinkedIn headshots",
+        "timeBudget": "3 minutes",
+        "patience": "Practical — expects 100% on-device offline continuity and mirrored front-camera cues with zero errors",
+        "goal": "Go offline, open Browse Pose Packs from Home Hub, filter Men and select Men's Executive & LinkedIn, switch to the Front camera, verify offline status pill does not overlap content and no dropped network errors occur, capture a clean frame, and verify it opens in the Contact Sheet."
+      }
+    ],
+    "wedgeSuites": {
+      "bc2-cadre-e2e": [
+        {
+          "id": "bc2-cadre-full-signup-to-submit",
+          "persona": "FirstTimeBC2Customer",
+          "initialRoute": "http://127.0.0.1:3020/signin",
+          "moment": "Signing up for a private DIY portrait retouching account on BC2, planning 2 poses, pairing your phone with Cadre, shooting, and submitting",
+          "timeBudget": "5 minutes",
+          "patience": "Privacy-first first-timer — expects clear 21+ attestation, simple QR/link handoff, Studio-Only RAM privacy, and unmistakable proof that photos arrived on BC2",
+          "background": "New customer who wants to plan 2 looks at home, shoot guided photos in Cadre without saving them to the camera roll, and submit for retouching",
+          "shadowTools": ["Native camera + manual browser upload", "AirDrop to laptop"],
+          "abandonTrigger": "Pairing link fails to connect or load poses, CORS errors block uploads, sent photos linger in phone memory, or BC2 fails to show submitted takes",
+          "goal": "Create a new account on BC2, browse /looks and add 2 poses to the Shoot Planner, start a shoot with 21+ confirmation, generate the 24-hour Camera QR/link on /app/shoots/:id/upload, paste that exact link into Cadre Home Hub on Android Chrome, verify the real BC2 shoot manifest loads in Studio-Only mode, capture 2 photos, send & purge each take in Contact Sheet, submit the shoot, and verify back on BC2 that the shoot transitioned out of uploading with takes received and old upload token rejected."
+        },
+        {
+          "id": "bc2-cadre-deeplink-bypass-submit",
+          "persona": "DirectPairLinkCustomer",
+          "initialRoute": "http://localhost:5173/",
+          "moment": "Tapping BC2's generated /pair#... link directly on your phone to shoot immediately without copy-pasting",
+          "timeBudget": "4 minutes",
+          "patience": "Mobile-first user — expects the link to jump straight into the shoot with Studio-Only privacy active and Resume Studio Shoot waiting on Home if interrupted",
+          "background": "Already created a shoot on laptop/desktop BC2 and tapped the generated pairing link on mobile",
+          "shadowTools": ["Copy-pasting token manually", "Native camera"],
+          "abandonTrigger": "Opening /pair#... lands on Home Hub instead of the shoot, Studio-Only badge is missing, returning Home drops the paired session, or submission fails",
+          "goal": "Open BC2's real emitted /pair#... link directly in Cadre on Android Chrome, verify Home Hub is bypassed straight into the paired BC2 shoot with Studio-Only mode active, capture a photo, tap Home to confirm camera stops and Resume Studio Shoot appears, resume, send & purge the take, submit the shoot, and confirm BC2 receives the submission and invalidates the pairing token."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Public Production Ingress — cadre.clarovi.io on hyperion k3s (DEC-010, INB-007).
+#
+# Hyperion conventions:
+#   - ingressClassName: traefik-public (only IngressClass on hyperion)
+#   - cert-manager DNS-01 via letsencrypt-prod ClusterIssuer
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cadre-public
+  namespace: cadre
+  labels:
+    app.kubernetes.io/name: cadre
+    app.kubernetes.io/component: web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik-public
+  tls:
+    - hosts:
+        - cadre.clarovi.io
+      secretName: cadre-public-tls
+  rules:
+    - host: cadre.clarovi.io
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cadre
+                port:
+                  name: http

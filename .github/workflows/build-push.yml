@@ -1,0 +1,66 @@
+# Build and push immutable commit-SHA-tagged Cadre container images to GHCR.
+#
+# Hyperion k3s container image conventions:
+#   - Every build is tagged with immutable commit SHAs (`:<full-sha>` and `:<short-sha>`).
+#   - NEVER tag or deploy `:latest` in Kubernetes manifests.
+name: Build & push image
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.md"
+      - "docs/**"
+      - ".agents/**"
+  workflow_dispatch:
+
+concurrency:
+  group: build-push-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE_NAME: terratrax/cadre
+
+jobs:
+  build-push:
+    name: Build & push cadre
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Compute immutable SHA tags
+        id: tags
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          echo "short_sha=${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+          echo "tags=${REGISTRY}/${IMAGE_NAME}:${GITHUB_SHA},${REGISTRY}/${IMAGE_NAME}:${SHORT_SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Build and push image
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.tags.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify pushed SHA tag resolves in GHCR
+        run: |
+          docker buildx imagetools inspect "${REGISTRY}/${IMAGE_NAME}:${{ steps.tags.outputs.short_sha }}"
