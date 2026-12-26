@@ -54,7 +54,7 @@ spec:
       containers:
         - name: web
           # Pin an immutable commit SHA tag pushed by build-push.yml — NEVER `:latest`.
-          image: ghcr.io/terratrax/cadre:bac74e0
+          image: ghcr.io/terratrax/cadre:904c3d3
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
